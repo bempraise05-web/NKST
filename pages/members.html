@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members · NKST Records</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <strong>NKST Records</strong>
+    <nav class="nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/members">Members</a>
+      <a href="/purposes">Purposes</a>
+    </nav>
+    <div class="topbar-right">
+      <span id="adminName" class="muted"></span>
+      <button id="logoutBtn" class="btn btn-light">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Members</h1>
+        <p class="muted" id="summary">Loading…</p>
+      </div>
+      <button id="addBtn" class="btn btn-primary">+ Add member</button>
+    </div>
+
+    <div class="toolbar">
+      <input id="search" type="search" class="search" placeholder="Search by name or phone…" autocomplete="off" />
+      <div class="tabs" id="typeTabs">
+        <button data-type="member" class="active">Members</button>
+        <button data-type="non">Non-members</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="pager">
+      <button id="prevBtn" class="btn btn-outline">← Previous</button>
+      <span id="pageInfo" class="muted"></span>
+      <button id="nextBtn" class="btn btn-outline">Next →</button>
+    </div>
+  </main>
+
+  <!-- Add / edit member -->
+  <dialog id="memberDialog" class="dialog">
+    <form id="memberForm" method="dialog" novalidate>
+      <h2 id="memberDialogTitle">Add member</h2>
+
+      <label for="full_name">Full name *</label>
+      <input id="full_name" name="full_name" maxlength="150" required />
+
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" type="tel" maxlength="20" />
+
+      <label for="notes">Notes</label>
+      <textarea id="notes" name="notes" rows="2"></textarea>
+
+      <label class="check">
+        <input type="checkbox" id="non_member" name="non_member" />
+        Not a church member (visitor, friend of the church)
+      </label>
+
+      <div id="dupeBox" class="warn" hidden>
+        <strong>Possible duplicate.</strong> These members already exist:
+        <ul id="dupeList"></ul>
+        If this is a different person, click <em>Save anyway</em>.
+      </div>
+
+      <p id="memberError" class="error" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="button" id="saveAnywayBtn" class="btn btn-outline" hidden>Save anyway</button>
+        <button type="submit" id="saveBtn" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Merge duplicate -->
+  <dialog id="mergeDialog" class="dialog">
+    <form id="mergeForm" method="dialog" novalidate>
+      <h2>Merge duplicate</h2>
+      <p>
+        All payments of <strong id="mergeSourceName"></strong> will move to the member you choose below,
+        and <strong id="mergeSourceName2"></strong> will be removed from the list.
+      </p>
+
+      <label for="mergeSearch">Merge into</label>
+      <input id="mergeSearch" type="search" placeholder="Type the correct name…" autocomplete="off" />
+      <ul id="mergeResults" class="pick-list"></ul>
+
+      <p id="mergeError" class="error" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" id="mergeBtn" class="btn btn-danger" disabled>Merge</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/members.js"></script>
+</body>
+</html>

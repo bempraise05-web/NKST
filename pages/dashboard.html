@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard · NKST Records</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <strong>NKST Records</strong>
+    <nav class="nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/members">Members</a>
+      <a href="/purposes">Purposes</a>
+    </nav>
+    <div class="topbar-right">
+      <span id="adminName" class="muted"></span>
+      <button id="logoutBtn" class="btn btn-light">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Dashboard</h1>
+        <p class="muted" id="asOf"></p>
+      </div>
+      <button class="btn btn-outline no-print" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <!-- Totals -->
+    <div class="stats">
+      <div class="stat">
+        <div class="muted small">Total collected</div>
+        <div class="stat-value" id="tCollected">—</div>
+        <div class="muted small">All purposes</div>
+      </div>
+      <div class="stat">
+        <div class="muted small">Total spent</div>
+        <div class="stat-value" id="tSpent">—</div>
+        <div class="muted small">All purposes</div>
+      </div>
+      <div class="stat">
+        <div class="muted small">Balance</div>
+        <div class="stat-value" id="tBalance">—</div>
+        <div class="muted small">Collected − spent</div>
+      </div>
+      <div class="stat">
+        <div class="muted small">Members</div>
+        <div class="stat-value" id="tMembers">—</div>
+        <div class="muted small" id="tPurposes"></div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <!-- Open purposes -->
+      <section>
+        <div class="section-head">
+          <h2>Open purposes</h2>
+          <a href="/purposes" class="back no-print">See all →</a>
+        </div>
+        <div id="purposeList" class="purpose-cards"></div>
+      </section>
+
+      <!-- Recent activity -->
+      <section>
+        <div class="section-head">
+          <h2>Recent activity</h2>
+        </div>
+        <ul id="activity" class="activity"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

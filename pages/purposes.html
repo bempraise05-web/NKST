@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purposes · NKST Records</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <strong>NKST Records</strong>
+    <nav class="nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/members">Members</a>
+      <a href="/purposes">Purposes</a>
+    </nav>
+    <div class="topbar-right">
+      <span id="adminName" class="muted"></span>
+      <button id="logoutBtn" class="btn btn-light">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Purposes</h1>
+        <p class="muted" id="summary">Loading…</p>
+      </div>
+      <div class="head-actions">
+        <button class="btn btn-primary" data-new="income">+ New income</button>
+        <button class="btn btn-primary btn-expense" data-new="expenditure">+ New expenditure</button>
+      </div>
+    </div>
+
+    <input id="search" type="search" class="search" placeholder="Search purposes…" autocomplete="off" />
+
+    <!-- Income -->
+    <section class="kind-section">
+      <div class="section-head">
+        <h2><span class="dot dot-income"></span>Income <span class="muted small" id="incomeTotal"></span></h2>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Purpose</th><th>Collected</th><th>Progress</th><th></th></tr>
+          </thead>
+          <tbody id="incomeRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Expenditure -->
+    <section class="kind-section">
+      <div class="section-head">
+        <h2><span class="dot dot-expense"></span>Expenditure <span class="muted small" id="expenseTotal"></span></h2>
+      </div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Purpose</th><th>Spent</th><th>Budget</th><th></th></tr>
+          </thead>
+          <tbody id="expenseRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="muted small">Click a purpose to open its sheet.</p>
+  </main>
+
+  <!-- Add / edit purpose -->
+  <dialog id="purposeDialog" class="dialog">
+    <form id="purposeForm" method="dialog" novalidate>
+      <h2 id="purposeDialogTitle">New purpose</h2>
+
+      <label>Type</label>
+      <div class="seg" id="kindSeg">
+        <label><input type="radio" name="kind" value="income" checked /> Income (money in)</label>
+        <label><input type="radio" name="kind" value="expenditure" /> Expenditure (money out)</label>
+      </div>
+      <p class="muted small hint" id="kindLocked" hidden>The type can't be changed after a purpose is created.</p>
+
+      <label for="name">Name *</label>
+      <input id="name" name="name" maxlength="150" required />
+
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="2"></textarea>
+
+      <div id="trackBlock">
+        <label class="check">
+          <input type="checkbox" id="track_members" name="track_members" />
+          Track who pays (e.g. a levy every member must pay)
+        </label>
+        <div id="perMemberBlock" hidden>
+          <label for="amount_per_member">Amount per person (₦)</label>
+          <input id="amount_per_member" name="amount_per_member" inputmode="decimal" placeholder="e.g. 5,000" />
+          <p class="muted small hint">All current members are added to its list automatically. You can edit the list later.</p>
+        </div>
+      </div>
+
+      <label for="target_amount" id="targetLabel">Target (₦)</label>
+      <input id="target_amount" name="target_amount" inputmode="decimal" placeholder="Optional" />
+
+      <div class="row-2">
+        <div>
+          <label for="start_date">Start date</label>
+          <input id="start_date" name="start_date" type="date" />
+        </div>
+        <div>
+          <label for="end_date">End date</label>
+          <input id="end_date" name="end_date" type="date" />
+        </div>
+      </div>
+
+      <p id="purposeError" class="error" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" id="saveBtn" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/purposes.js"></script>
+</body>
+</html>
