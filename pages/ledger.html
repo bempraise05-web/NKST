@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ledger · NKST Records</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+.ledger { min-width: 0; font-size: 0.9rem; }
+  .ledger th, .ledger td { border: 1px solid var(--border); padding: 0.4rem 0.5rem; }
+  .ledger thead th { background: var(--primary); color: #fff; }
+  .ledger tfoot td { font-weight: 700; background: #eef2f6; }
+  .ledger small { display: block; color: var(--error); }
+  @media print {
+    @page { size: A4 landscape; margin: 10mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; }
+    .topbar, #printBtn { display: none; }
+    .container { max-width: none; padding: 0; }
+    .table-wrap { overflow: visible; border: 0; box-shadow: none; }
+    .ledger { font-size: 10px; }
+    tr { break-inside: avoid; }
+    tfoot { display: table-row-group; }
+  }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <strong>NKST Records</strong>
+    <nav class="nav">
+      <a href="/dashboard">Dashboard</a>
+      <a href="/members">Members</a>
+      <a href="/purposes">Purposes</a>
+      <a href="/ledger" class="active">Ledger</a>
+    </nav>
+    <div class="topbar-right">
+      <span id="adminName" class="muted"></span>
+      <button id="logoutBtn" class="btn btn-light">Log out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>NKST Income Ledger</h1>
+        <p class="muted" id="info">Loading…</p>
+      </div>
+      <button id="printBtn" class="btn btn-primary">Print</button>
+    </div>
+    <div class="table-wrap">
+      <table class="table ledger">
+        <thead id="head"></thead>
+        <tbody id="rows"></tbody>
+        <tfoot id="foot"></tfoot>
+      </table>
+    </div>
+  </main>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/ledger.js"></script>
+</body>
+</html>

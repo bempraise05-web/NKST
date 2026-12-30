@@ -2,6 +2,7 @@ const express = require('express');
 const pool = require('../db');
 const { requireAdmin } = require('../middleware/auth');
 const { httpError, withTransaction, logChange } = require('../lib/helpers');
+const { getStatement } = require('../lib/statements');
 
 const router = express.Router();
 router.use(requireAdmin);
@@ -194,6 +195,17 @@ router.post('/:id/merge', async (req, res) => {
   });
 
   res.json(result);
+});
+
+// GET /api/members/:id/statement
+router.get('/:id/statement', async (req, res) => {
+  const id = parseId(req.params.id);
+  const r = await pool.query(
+    'SELECT id, full_name, phone, is_member FROM members WHERE id = $1 AND merged_into_id IS NULL',
+    [id]
+  );
+  if (!r.rows[0]) throw httpError(404, 'Member not found.');
+  res.json({ member: r.rows[0], ...(await getStatement(id)) });
 });
 
 module.exports = router;

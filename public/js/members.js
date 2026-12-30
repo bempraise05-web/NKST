@@ -20,7 +20,7 @@ async function load() {
       rows.innerHTML = data.members.map((m) => `
         <tr>
           <td>
-            <div class="strong">${escapeHtml(m.full_name)}</div>
+            <div class="strong"><a href="/members/${m.id}">${escapeHtml(m.full_name)}</a></div>
             ${m.notes ? `<div class="muted small">${escapeHtml(m.notes)}</div>` : ''}
           </td>
           <td>${escapeHtml(m.phone || '—')}</td>

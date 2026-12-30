@@ -11,6 +11,8 @@ const paymentRoutes = require('./routes/payments');
 const expenseRoutes = require('./routes/expenses');
 const dashboardRoutes = require('./routes/dashboard');
 const { requireAdminPage } = require('./middleware/auth');
+const { getLedger } = require('./lib/statements');
+const { requireAdmin } = require('./middleware/auth');
 
 if (!process.env.SESSION_SECRET) {
   console.error('SESSION_SECRET is missing in .env. Add it and restart.');
@@ -52,6 +54,9 @@ app.get('/login', (req, res) =>
 );
 app.get('/dashboard', requireAdminPage, page('dashboard.html'));
 app.get('/members', requireAdminPage, page('members.html'));
+app.get('/members/:id', requireAdminPage, page('member.html'));
+app.get('/ledger', requireAdminPage, page('ledger.html'));
+app.get('/api/ledger', requireAdmin, async (req, res) => res.json(await getLedger()));
 app.get('/purposes', requireAdminPage, page('purposes.html'));
 app.get('/purposes/:id', requireAdminPage, page('purpose.html'));
 
